@@ -3,7 +3,17 @@ import { router } from "expo-router";
 import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-const Header: React.FC = ({ title }) => {
+interface HeaderProps {
+  title?: string;
+  onRightPress?: () => void;
+  isRightIcon?: boolean;
+}
+
+const Header: React.FC<HeaderProps> = ({
+  title,
+  onRightPress,
+  isRightIcon = false,
+}) => {
   return (
     <View style={styles.component}>
       <TouchableOpacity
@@ -16,6 +26,15 @@ const Header: React.FC = ({ title }) => {
           source={require("../assets/images/backIcon.png")}
         />
       </TouchableOpacity>
+      {isRightIcon && (
+        <TouchableOpacity onPress={onRightPress} style={styles.rightIconStyle}>
+          <Image
+            resizeMode="contain"
+            style={styles.rightIconImage}
+            source={require("../assets/images/search.png")}
+          />
+        </TouchableOpacity>
+      )}
       {title && <Text style={styles.titleText}>{title}</Text>}
     </View>
   );
@@ -35,6 +54,10 @@ const styles = StyleSheet.create({
     height: 30,
     width: 30,
   },
+  rightIconImage: {
+    height: 22,
+    width: 22,
+  },
   IconComponent: {
     position: "absolute",
     top: 0,
@@ -48,5 +71,14 @@ const styles = StyleSheet.create({
     fontSize: 18,
     color: Colors.light.black,
     fontFamily: "MetropolisSemiBold",
+  },
+  rightIconStyle: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    right: 4,
+    alignSelf: "center",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

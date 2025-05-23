@@ -1,54 +1,35 @@
+import Header from "@/components/Header";
+import TopTab from "@/components/TopTab";
 import { Colors } from "@/constants/Colors";
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView, StyleSheet, View } from "react-native";
 
 const Shop = () => {
   return (
-    <View style={styles.component}>
-      <View style={styles.imageContainer}>
-        <Image
-          source={require("../../assets/images/smallBanner.png")}
-          style={styles.background}
-          resizeMode="cover"
-        />
-        <Text style={styles.streetText}>Street clothes</Text>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.headerContainer}>
+        <Header isRightIcon={true} title={"Categories"} />
       </View>
-
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-        <Text style={{ color: "black" }}>Shop</Text>
+      <View style={styles.tabWrapper}>
+        <TopTab />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
 export default Shop;
 
 const styles = StyleSheet.create({
-  component: {
-    flex: 1,
-    // padding: 16,
-  },
   safeArea: {
     flex: 1,
     backgroundColor: Colors.light.background,
   },
-  background: {
+  headerContainer: {
+    backgroundColor: Colors.light.white,
+    paddingHorizontal: 10,
+  },
+  tabWrapper: {
     flex: 1,
-    width: "100%",
-  },
-  imageContainer: {
-    overflow: "hidden",
-    height: "30%",
-  },
-  streetText: {
-    color: Colors.light.white,
-    fontSize: 40,
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    textAlign: "center",
-    fontFamily: "MetropolisSemiBold",
-    paddingVertical: 20,
+    backgroundColor: Colors.light.white,
   },
 });

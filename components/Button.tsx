@@ -1,13 +1,34 @@
 import { Colors } from "@/constants/Colors";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
+import {
+  StyleProp,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  ViewStyle,
+} from "react-native";
 
-const Button = ({ title = "", isFilled = true, onPress }) => {
+interface ButtonProps {
+  title?: string;
+  isFilled?: boolean;
+  onPress: () => void;
+  buttonContainer?: StyleProp<ViewStyle>;
+}
+
+const Button: React.FC<ButtonProps> = ({
+  title = "",
+  isFilled = true,
+  onPress,
+  buttonContainer,
+}) => {
   return (
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={onPress}
-      style={isFilled ? styles.componentFilled : styles.component}
+      style={[
+        isFilled ? styles.componentFilled : styles.component,
+        buttonContainer,
+      ]}
     >
       <Text style={isFilled ? styles.titleTextFilled : styles.titleText}>
         {title}
