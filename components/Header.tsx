@@ -1,37 +1,71 @@
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
 import React from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  StyleProp,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from "react-native";
 
 interface HeaderProps {
   title?: string;
   onRightPress?: () => void;
   isRightIcon?: boolean;
+  isShareIcon?: boolean;
+  isBackIcon?: boolean;
+  component?: StyleProp<ViewStyle>;
 }
 
 const Header: React.FC<HeaderProps> = ({
   title,
   onRightPress,
+  isBackIcon = true,
   isRightIcon = false,
+  isShareIcon = false,
+  component,
 }) => {
   return (
-    <View style={styles.component}>
+    <View style={[styles.component, component]}>
       <TouchableOpacity
+        activeOpacity={0.6}
         onPress={() => router.back()}
         style={styles.IconComponent}
       >
-        <Image
-          resizeMode="contain"
-          style={styles.icon}
-          source={require("../assets/images/backIcon.png")}
-        />
+        {isBackIcon && (
+          <Image
+            resizeMode="contain"
+            style={styles.icon}
+            source={require("../assets/images/backIcon.png")}
+          />
+        )}
       </TouchableOpacity>
       {isRightIcon && (
-        <TouchableOpacity onPress={onRightPress} style={styles.rightIconStyle}>
+        <TouchableOpacity
+          activeOpacity={0.6}
+          onPress={onRightPress}
+          style={styles.rightIconStyle}
+        >
           <Image
             resizeMode="contain"
             style={styles.rightIconImage}
             source={require("../assets/images/search.png")}
+          />
+        </TouchableOpacity>
+      )}
+      {isShareIcon && (
+        <TouchableOpacity
+          activeOpacity={0.6}
+          onPress={onRightPress}
+          style={styles.rightIconStyle}
+        >
+          <Image
+            resizeMode="contain"
+            style={styles.rightIconImage}
+            source={require("../assets/images/baselineShare.png")}
           />
         </TouchableOpacity>
       )}
@@ -46,7 +80,6 @@ const styles = StyleSheet.create({
   component: {
     width: "100%",
     padding: 10,
-    paddingVertical: 20,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -62,10 +95,11 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 0,
     bottom: 0,
-    left: 0,
+    left: 6,
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
+    zIndex: 1,
   },
   titleText: {
     fontSize: 18,
@@ -73,10 +107,11 @@ const styles = StyleSheet.create({
     fontFamily: "MetropolisSemiBold",
   },
   rightIconStyle: {
+    zIndex: 1,
     position: "absolute",
     top: 0,
     bottom: 0,
-    right: 4,
+    right: 10,
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",

@@ -14,8 +14,8 @@ export default function SignupScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <Header />
       <View style={styles.component}>
-        <Header />
         <View style={styles.titleView}>
           <Text style={styles.titleText}>Sign up</Text>
         </View>
@@ -54,7 +54,10 @@ export default function SignupScreen() {
               source={require("../../assets/images/roundArrowRight.png")}
             />
           </TouchableOpacity>
-          <Button title="SIGN UP" onPress={() => {}} />
+          <Button
+            title="SIGN UP"
+            onPress={() => router.push("/(auth)/login")}
+          />
         </View>
         <View style={styles.socialWrapper}>
           <View style={styles.socialView}>
@@ -93,16 +96,19 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     backgroundColor: Colors.light.background,
+    paddingTop: 20,
   },
   content: {
     marginTop: 6,
     marginLeft: 24,
   },
   titleView: {
-    paddingVertical: 30,
+    paddingVertical: 20,
   },
   titleText: {
     fontSize: 34,
+    fontFamily: "MetropolisBold",
+    color: Colors.light.black,
   },
   floatingInputLabelView: {
     width: "100%",
@@ -121,6 +127,7 @@ const styles = StyleSheet.create({
   alreadyAccountText: {
     fontSize: 14,
     color: Colors.light.black,
+    fontFamily: "MetropolisRegular",
   },
   socialView: {
     width: "100%",
@@ -131,6 +138,7 @@ const styles = StyleSheet.create({
   socialText: {
     fontSize: 14,
     color: Colors.light.black,
+    fontFamily: "MetropolisRegular",
   },
   socialIconView: {
     width: "100%",
@@ -142,10 +150,11 @@ const styles = StyleSheet.create({
   },
   inputWrapper: {
     flex: 1,
+    marginTop: "10%",
   },
   socialWrapper: {
     flex: 1,
     justifyContent: "flex-end",
-    marginBottom: "20%",
+    marginBottom: "16%",
   },
 });

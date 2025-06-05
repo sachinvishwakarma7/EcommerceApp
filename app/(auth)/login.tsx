@@ -13,8 +13,8 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <Header />
       <View style={styles.component}>
-        <Header />
         <View style={styles.titleView}>
           <Text style={styles.titleText}>Login</Text>
         </View>
@@ -46,7 +46,10 @@ export default function LoginScreen() {
               source={require("../../assets/images/roundArrowRight.png")}
             />
           </TouchableOpacity>
-          <Button title="LOGIN" onPress={() => {}} />
+          <Button
+            title="LOGIN"
+            onPress={() => router.replace("/(tabs)/home")}
+          />
         </View>
         <View style={styles.socialWrapper}>
           <View style={styles.socialView}>
@@ -82,16 +85,19 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.light.background,
+    paddingTop: 20,
   },
   content: {
     marginTop: 6,
     marginLeft: 24,
   },
   titleView: {
-    paddingVertical: 30,
+    paddingVertical: 20,
   },
   titleText: {
     fontSize: 34,
+    fontFamily: "MetropolisBold",
+    color: Colors.light.black,
   },
   floatingInputLabelView: {
     width: "100%",
@@ -110,6 +116,7 @@ const styles = StyleSheet.create({
   alreadyAccountText: {
     fontSize: 14,
     color: Colors.light.black,
+    fontFamily: "MetropolisRegular",
   },
   socialView: {
     width: "100%",
@@ -120,6 +127,7 @@ const styles = StyleSheet.create({
   socialText: {
     fontSize: 14,
     color: Colors.light.black,
+    fontFamily: "MetropolisRegular",
   },
   socialIconView: {
     width: "100%",

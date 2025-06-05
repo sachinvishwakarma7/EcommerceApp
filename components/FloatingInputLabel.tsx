@@ -1,6 +1,6 @@
 import { Colors } from "@/constants/Colors";
 import React, { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { FloatingLabelInput } from "react-native-floating-label-input";
 
 export default function FloatingInputLabel({
@@ -18,13 +18,12 @@ export default function FloatingInputLabel({
   }, [show]);
 
   return (
-    // <View style={{ flex: 1 }}>
     <FloatingLabelInput
       label={label}
       value={value}
       onChangeText={onChangeText}
       containerStyles={{
-        paddingVertical: 20,
+        paddingVertical: Platform.OS === "ios" ? 20 : 12,
         paddingHorizontal: 10,
         backgroundColor: Colors.light.white,
         borderRadius: 8,
@@ -35,8 +34,8 @@ export default function FloatingInputLabel({
         elevation: 5,
       }}
       customLabelStyles={{
-        colorFocused: Colors.light.black,
-        fontSizeFocused: 12,
+        colorFocused: Colors.light.icon,
+        fontSizeFocused: 11,
       }}
       labelStyles={{
         backgroundColor: Colors.light.white,
@@ -44,11 +43,11 @@ export default function FloatingInputLabel({
       }}
       inputStyles={{
         color: Colors.light.black,
+        fontFamily: "MetropolisRegular",
         fontSize: 14,
         paddingHorizontal: 10,
       }}
     />
-    // </View>
   );
 }
 

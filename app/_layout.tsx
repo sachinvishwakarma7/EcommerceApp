@@ -8,6 +8,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 
+import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { SplashScreen } from "expo-router";
 import { useEffect } from "react";
@@ -31,12 +32,8 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      {/* This will automatically render the screen based on the folder structure */}
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="(auth)" />
-      </Stack>
-      <StatusBar animated style="auto" />
+      <Stack screenOptions={{ headerShown: false }} />
+      <StatusBar animated style="dark" backgroundColor={Colors.light.white} />
     </ThemeProvider>
   );
 }

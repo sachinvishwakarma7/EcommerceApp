@@ -2,7 +2,8 @@ import Header from "@/components/Header";
 import TopTab from "@/components/TopTab";
 import { Colors } from "@/constants/Colors";
 import React from "react";
-import { SafeAreaView, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const Shop = () => {
   return (
@@ -26,7 +27,6 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     backgroundColor: Colors.light.white,
-    paddingHorizontal: 10,
   },
   tabWrapper: {
     flex: 1,

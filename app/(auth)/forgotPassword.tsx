@@ -12,8 +12,8 @@ export default function ForgotPasswordScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <Header />
       <View style={styles.component}>
-        <Header />
         <View style={styles.titleView}>
           <Text style={styles.titleText}>Forgot password</Text>
         </View>
@@ -52,17 +52,19 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: Colors.light.background,
+    paddingTop: 20,
   },
   content: {
     marginTop: 6,
     marginLeft: 24,
   },
   titleView: {
-    paddingVertical: 30,
+    paddingVertical: 20,
   },
   titleText: {
     fontSize: 34,
-    fontFamily: "MetropolisSemiBold",
+    color: Colors.light.black,
+    fontFamily: "MetropolisBold",
   },
   floatingInputLabelView: {
     width: "100%",
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
   alreadyAccountText: {
     fontSize: 14,
     color: Colors.light.black,
-    fontFamily: "MetropolisSemiBold",
+    fontFamily: "MetropolisRegular",
   },
   inputWrapper: {
     flex: 1,

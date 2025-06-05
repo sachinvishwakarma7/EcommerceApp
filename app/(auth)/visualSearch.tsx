@@ -1,7 +1,6 @@
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
-import { router } from "expo-router";
 import React from "react";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -21,10 +20,7 @@ const VisualSearchScreen = () => {
               Search for an outfit by taking a photo or uploading an image
             </Text>
             <View>
-              <Button
-                title="TAKE A PHOTO"
-                onPress={() => router.replace("/(tabs)/home")}
-              />
+              <Button title="TAKE A PHOTO" onPress={() => {}} />
             </View>
             <View>
               <Button

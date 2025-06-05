@@ -1,6 +1,13 @@
 import { Colors } from "@/constants/Colors";
 import { Tabs } from "expo-router";
-import { Image, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 export default function TabLayout() {
   const getIcon = (routeName: string, focused: boolean) => {
@@ -36,12 +43,31 @@ export default function TabLayout() {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarShowLabel: false,
+        tabBarButton: ({
+          onPress,
+          onLongPress,
+          accessibilityState,
+          style,
+          children,
+        }) => (
+          <Pressable
+            onPress={onPress}
+            onLongPress={onLongPress}
+            accessibilityState={accessibilityState}
+            android_ripple={null}
+            style={({ pressed }) => [style, { opacity: pressed ? 1 : 1 }]}
+          >
+            {children}
+          </Pressable>
+        ),
         tabBarStyle: {
           position: "absolute",
           bottom: 0,
           left: 0,
           right: 0,
           height: 90,
+          zIndex: 1,
+          paddingBottom: Platform.OS === "android" ? 110 : 80,
           backgroundColor: Colors.light.white,
           borderTopRightRadius: 10,
           borderTopLeftRadius: 10,
@@ -59,8 +85,8 @@ export default function TabLayout() {
             <Image
               source={getIcon(route.name, focused)}
               style={{
-                width: 32,
-                height: 32,
+                width: 28,
+                height: 28,
                 resizeMode: "contain",
                 tintColor: focused ? Colors.light.primary : Colors.light.icon,
               }}

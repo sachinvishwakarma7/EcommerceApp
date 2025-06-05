@@ -1,18 +1,16 @@
 import { Colors } from "@/constants/Colors";
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import Kids from "./Kids";
-import Men from "./Men";
 import Women from "./Women";
 
 const tabs = [
-  { label: "Men", component: <Men /> },
   { label: "Women", component: <Women /> },
-  { label: "Kids", component: <Kids /> },
+  { label: "Men", component: <Women /> },
+  { label: "Kids", component: <Women /> },
 ];
 
 const TopTab = () => {
-  const [activeTab, setActiveTab] = useState("Men");
+  const [activeTab, setActiveTab] = useState("Women");
 
   const renderContent = () => {
     const foundTab = tabs.find((tab) => tab.label === activeTab);
@@ -20,10 +18,11 @@ const TopTab = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.safeArea}>
       <View style={styles.tabContainer}>
         {tabs.map((tab) => (
           <TouchableOpacity
+            activeOpacity={0.6}
             key={tab.label}
             onPress={() => setActiveTab(tab.label)}
             style={styles.tabButton}
@@ -48,7 +47,7 @@ const TopTab = () => {
 export default TopTab;
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
     backgroundColor: Colors.light.white,
   },
@@ -80,6 +79,5 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
-    padding: 20,
   },
 });

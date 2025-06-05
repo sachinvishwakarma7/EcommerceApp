@@ -4,8 +4,10 @@ import {
   Dimensions,
   FlatList,
   Image,
+  StyleProp,
   StyleSheet,
   Text,
+  TextStyle,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -25,9 +27,11 @@ type ItemType = {
 type ShoppingCardProps = {
   cardHeaderText?: string;
   cardHeaderSubText?: string;
+  rightText?: string;
+  cardHeaderTextStyle?: StyleProp<TextStyle>;
   data?: ItemType[];
-  onPressCard?: () => void;
-  onPressViewAll?: () => void;
+  onPressCard?: (item: ItemType) => void;
+  onPressRight?: () => void;
   isNew?: boolean;
 };
 
@@ -63,23 +67,29 @@ const rowData = [
 
 const ShoppingCard: React.FC<ShoppingCardProps> = ({
   cardHeaderText,
+  cardHeaderTextStyle,
   cardHeaderSubText,
   data,
   onPressCard,
-  onPressViewAll,
+  onPressRight,
+  rightText = "View all",
   isNew = false,
 }) => {
   return (
     <View>
       <View style={styles.cardHeader}>
         <View>
-          <Text style={styles.cardHeaderText}>{cardHeaderText}</Text>
+          <Text style={[styles.cardHeaderTextStyle, cardHeaderTextStyle]}>
+            {cardHeaderText}
+          </Text>
           {cardHeaderSubText && (
-            <Text style={styles.cardHeaderSubText}>{cardHeaderSubText}</Text>
+            <Text style={styles.cardHeaderSubTextStyle}>
+              {cardHeaderSubText}
+            </Text>
           )}
         </View>
-        <TouchableOpacity onPress={onPressViewAll} activeOpacity={0.7}>
-          <Text style={styles.viewAllText}>Viewall</Text>
+        <TouchableOpacity onPress={onPressRight} activeOpacity={0.6}>
+          <Text style={styles.viewAllText}>{rightText}</Text>
         </TouchableOpacity>
       </View>
       <FlatList
@@ -87,11 +97,11 @@ const ShoppingCard: React.FC<ShoppingCardProps> = ({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingLeft: 10 }}
         data={rowData}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(_, index) => index.toString()}
         renderItem={({ item }) => (
           <TouchableOpacity
-            onPress={onPressCard}
-            activeOpacity={0.7}
+            onPress={() => onPressCard && onPressCard(item)}
+            activeOpacity={0.6}
             key={item.id}
             style={styles.cardWrapper}
           >
@@ -169,12 +179,12 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
   },
-  cardHeaderText: {
+  cardHeaderTextStyle: {
     color: Colors.light.black,
     fontSize: 34,
     fontFamily: "MetropolisBold",
   },
-  cardHeaderSubText: {
+  cardHeaderSubTextStyle: {
     color: Colors.light.icon,
     fontSize: 14,
     fontFamily: "MetropolisRegular",
@@ -214,8 +224,9 @@ const styles = StyleSheet.create({
   },
   discountView: {
     position: "absolute",
-    left: 6,
+    left: 0,
     top: 10,
+    zIndex: 1,
     backgroundColor: Colors.light.primary,
     borderRadius: 20,
     padding: 5,
@@ -223,8 +234,9 @@ const styles = StyleSheet.create({
   },
   discountNewView: {
     position: "absolute",
-    left: 6,
+    left: 0,
     top: 10,
+    zIndex: 1,
     backgroundColor: Colors.light.black,
     borderRadius: 20,
     padding: 5,
