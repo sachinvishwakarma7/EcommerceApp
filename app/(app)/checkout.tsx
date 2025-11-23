@@ -49,11 +49,11 @@ const Checkout = () => {
           </View>
 
           <View style={styles.rowView}>
-            <Image
+            {/* <Image
               resizeMode="contain"
               style={styles.cardIcon}
               source={require("../../assets/images/card.png")}
-            />
+            /> */}
             <Text style={styles.nameText}>**** **** **** 3947</Text>
           </View>
           <View>

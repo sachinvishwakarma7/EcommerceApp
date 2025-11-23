@@ -79,11 +79,11 @@ export default function LoginScreen() {
             style={styles.alreadyAccountView}
           >
             <Text style={styles.alreadyAccountText}>Forgot your password?</Text>
-            <Image
+            {/* <Image
               resizeMode="contain"
               style={styles.icon}
               source={require("../../assets/images/roundArrowRight.png")}
-            />
+            /> */}
           </TouchableOpacity>
           <Button title="LOGIN" onPress={() => loginHandler(email, password)} />
         </View>

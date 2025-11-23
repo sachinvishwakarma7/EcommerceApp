@@ -91,11 +91,11 @@ export default function SignupScreen() {
             <Text style={styles.alreadyAccountText}>
               Already have an account?
             </Text>
-            <Image
+            {/* <Image
               resizeMode="contain"
               style={styles.icon}
               source={require("../../assets/images/roundArrowRight.png")}
-            />
+            /> */}
           </TouchableOpacity>
           <Button
             title="SIGN UP"

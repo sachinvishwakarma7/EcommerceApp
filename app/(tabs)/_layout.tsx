@@ -23,7 +23,7 @@ export default function TabLayout() {
       case "bag":
         return focused
           ? require("../../assets/images/solarBagBold.png")
-          : require("../../assets/images/solarBagLinear.png");
+          : require("../../assets/images/solarBagBold.png");
       case "favorites":
         return focused
           ? require("../../assets/images/materialSymbolsFavorite.png")
