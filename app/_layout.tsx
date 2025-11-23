@@ -11,7 +11,10 @@ import "react-native-reanimated";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { SplashScreen } from "expo-router";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
+// import { SQLiteProvider } from "./context/SQLiteProvider";
+import { SQLiteProvider } from "expo-sqlite";
+// import { db } from "./db/database";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -32,8 +35,24 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar animated style="dark" backgroundColor={Colors.light.white} />
+      <SQLiteProvider
+        databaseName="Database.db"
+        onInit={async (db) => {
+          await db.execAsync(`
+          PRAGMA journal_mode=WAL;
+          CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            uesrName TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password TEXT NOT NULL
+          );
+          `);
+        }}
+        options={{ useNewConnection: false }}
+      >
+        <Stack screenOptions={{ headerShown: false }} />
+        <StatusBar animated style="dark" backgroundColor={Colors.light.white} />
+      </SQLiteProvider>
     </ThemeProvider>
   );
 }

@@ -3,14 +3,57 @@ import FloatingInputLabel from "@/components/FloatingInputLabel";
 import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SignupScreen() {
+  const db = useSQLiteContext();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const signupHandler = async (
+    name: string,
+    email: string,
+    password: string
+  ) => {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPassword = password.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedPassword) {
+      Alert.alert("Validation Error", "All fields are required.");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
+      Alert.alert("Validation Error", "Please enter a valid email address.");
+      return;
+    }
+
+    try {
+      await db.runAsync(
+        "INSERT INTO users (uesrName, email, password) VALUES (?, ?, ?)",
+        [trimmedName, trimmedEmail, trimmedPassword]
+      );
+      Alert.alert("Success", "Account created successfully!");
+      router.push("/(auth)/login");
+    } catch (error) {
+      console.error("Signup error:", error);
+      Alert.alert("Error", "Failed to create account.");
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -56,7 +99,7 @@ export default function SignupScreen() {
           </TouchableOpacity>
           <Button
             title="SIGN UP"
-            onPress={() => router.push("/(auth)/login")}
+            onPress={() => signupHandler(name, email, password)}
           />
         </View>
         <View style={styles.socialWrapper}>

@@ -1,11 +1,29 @@
 import Button from "@/components/Button";
 import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
-import React from "react";
+import { requestPermission } from "@/utils/PermissionsHelper";
+import { useFocusEffect } from "expo-router";
+import React, { useCallback, useState } from "react";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const VisualSearchScreen = () => {
+  const [permission, setPermission] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      const requestFun = async () => {
+        try {
+          const getPermission = await requestPermission("camera");
+          setPermission(getPermission);
+        } catch (err) {
+          console.log("err", err);
+        }
+      };
+      requestFun();
+    }, [])
+  );
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.component}>

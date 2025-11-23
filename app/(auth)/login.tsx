@@ -3,13 +3,53 @@ import FloatingInputLabel from "@/components/FloatingInputLabel";
 import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
+import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function LoginScreen() {
+  const db = useSQLiteContext();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const loginHandler = async (email: string, password: string) => {
+    const trimmedEmail = email.trim();
+    const trimmedPassword = password.trim();
+
+    if (!trimmedEmail || !trimmedPassword) {
+      Alert.alert("Validation Error", "Email and password are required.");
+      return;
+    }
+
+    try {
+      const result = await db.getAllAsync(
+        "SELECT * FROM users WHERE email = ? AND password = ?",
+        trimmedEmail,
+        trimmedPassword
+      );
+
+      if (result.length > 0) {
+        console.log("result", result);
+        const user = result[0];
+        Alert.alert("Login Success", `Welcome back, ${user.uesrName}!`);
+        router.replace("/(tabs)/home");
+      } else {
+        Alert.alert("Login Failed", "Invalid email or password.");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      Alert.alert("Error", "Something went wrong during login.");
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -42,14 +82,10 @@ export default function LoginScreen() {
             <Image
               resizeMode="contain"
               style={styles.icon}
-              // source={require("../../assets/images/roundArrowRight.png")}
               source={require("../../assets/images/roundArrowRight.png")}
             />
           </TouchableOpacity>
-          <Button
-            title="LOGIN"
-            onPress={() => router.replace("/(tabs)/home")}
-          />
+          <Button title="LOGIN" onPress={() => loginHandler(email, password)} />
         </View>
         <View style={styles.socialWrapper}>
           <View style={styles.socialView}>
