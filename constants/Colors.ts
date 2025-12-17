@@ -8,7 +8,7 @@ const tintColorDark = "#fff";
 
 export const Colors = {
   light: {
-    primary: "#DB3022",
+    primary: "#2ea8ff",
     text: "#222222",
     background: "#F9F9F9",
     tint: tintColorLight,

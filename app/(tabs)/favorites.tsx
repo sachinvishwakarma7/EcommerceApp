@@ -186,7 +186,7 @@ export default Favorites;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.light.background,
+    backgroundColor: Colors.light.white,
   },
   headerComponent: {
     backgroundColor: Colors.light.white,

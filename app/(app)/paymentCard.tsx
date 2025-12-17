@@ -128,7 +128,9 @@ const PaymentCard = () => {
               buttonContainer={styles.discardButtonContainer}
               isFilled={true}
               title="ADD CARD"
-              onPress={() => {}}
+              onPress={() => {
+                setIsVisible(false);
+              }}
             />
           </View>
         </ScrollView>

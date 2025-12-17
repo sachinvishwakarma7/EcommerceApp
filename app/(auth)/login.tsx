@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { useState } from "react";
+import { Formik } from "formik";
 import {
   Alert,
   Image,
@@ -14,33 +14,30 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import * as Yup from "yup";
 
 export default function LoginScreen() {
   const db = useSQLiteContext();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const loginSchema = Yup.object().shape({
+    email: Yup.string()
+      .email("Enter valid email")
+      .required("Email is required"),
+    password: Yup.string()
+      .min(6, "Minimum 6 characters")
+      .required("Password is required"),
+  });
 
   const loginHandler = async (email: string, password: string) => {
-    const trimmedEmail = email.trim();
-    const trimmedPassword = password.trim();
-
-    if (!trimmedEmail || !trimmedPassword) {
-      Alert.alert("Validation Error", "Email and password are required.");
-      return;
-    }
-
     try {
       const result = await db.getAllAsync(
         "SELECT * FROM users WHERE email = ? AND password = ?",
-        trimmedEmail,
-        trimmedPassword
+        email.trim(),
+        password.trim()
       );
 
       if (result.length > 0) {
-        console.log("result", result);
         const user = result[0];
-        Alert.alert("Login Success", `Welcome back, ${user.uesrName}!`);
         router.replace("/(tabs)/home");
       } else {
         Alert.alert("Login Failed", "Invalid email or password.");
@@ -58,35 +55,53 @@ export default function LoginScreen() {
         <View style={styles.titleView}>
           <Text style={styles.titleText}>Login</Text>
         </View>
-        <View style={styles.inputWrapper}>
-          <View style={styles.floatingInputLabelView}>
-            <FloatingInputLabel
-              label={"Email"}
-              value={email}
-              onChangeText={setEmail}
-            />
-          </View>
-          <View style={styles.floatingInputLabelView}>
-            <FloatingInputLabel
-              label={"Password"}
-              value={password}
-              onChangeText={setPassword}
-            />
-          </View>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => router.push("/(auth)/forgotPassword")}
-            style={styles.alreadyAccountView}
-          >
-            <Text style={styles.alreadyAccountText}>Forgot your password?</Text>
-            {/* <Image
-              resizeMode="contain"
-              style={styles.icon}
-              source={require("../../assets/images/roundArrowRight.png")}
-            /> */}
-          </TouchableOpacity>
-          <Button title="LOGIN" onPress={() => loginHandler(email, password)} />
-        </View>
+
+        <Formik
+          initialValues={{ email: "", password: "" }}
+          validationSchema={loginSchema}
+          onSubmit={(values) => loginHandler(values.email, values.password)}
+        >
+          {({ handleChange, handleSubmit, values, errors, touched }) => (
+            <View style={styles.inputWrapper}>
+              {/* EMAIL */}
+              <View style={styles.floatingInputLabelView}>
+                <FloatingInputLabel
+                  label="Email"
+                  value={values.email}
+                  onChangeText={handleChange("email")}
+                />
+                {touched.email && errors.email && (
+                  <Text style={{ color: "red" }}>{errors.email}</Text>
+                )}
+              </View>
+
+              {/* PASSWORD */}
+              <View style={styles.floatingInputLabelView}>
+                <FloatingInputLabel
+                  label="Password"
+                  value={values.password}
+                  onChangeText={handleChange("password")}
+                />
+                {touched.password && errors.password && (
+                  <Text style={{ color: "red" }}>{errors.password}</Text>
+                )}
+              </View>
+
+              <TouchableOpacity
+                activeOpacity={0.6}
+                onPress={() => router.push("/(auth)/forgotPassword")}
+                style={styles.alreadyAccountView}
+              >
+                <Text style={styles.alreadyAccountText}>
+                  Forgot your password?
+                </Text>
+              </TouchableOpacity>
+
+              <Button title="LOGIN" onPress={handleSubmit} />
+            </View>
+          )}
+        </Formik>
+
         <View style={styles.socialWrapper}>
           <View style={styles.socialView}>
             <Text style={styles.socialText}>Or login with social account</Text>

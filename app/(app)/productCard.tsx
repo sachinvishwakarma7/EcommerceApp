@@ -7,6 +7,7 @@ import { Colors } from "@/constants/Colors";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import {
+  Alert,
   Dimensions,
   Image,
   ScrollView,
@@ -168,7 +169,23 @@ const ProductCard = () => {
         />
       </ScrollView>
       <View style={styles.buttonWrapper}>
-        <Button isFilled={true} title="ADD TO CART" onPress={() => {}} />
+        <Button
+          isFilled={true}
+          title="ADD TO CART"
+          onPress={() => {
+            Alert.alert(
+              "Success",
+              "Your item has been added to the cart successfully!",
+              [
+                {
+                  text: "OK",
+                  onPress: () => router.back(),
+                },
+              ],
+              { cancelable: false }
+            );
+          }}
+        />
       </View>
       <BottomSheetModal onClose={() => setIsVisible(false)} visible={isVisible}>
         <>
@@ -215,7 +232,11 @@ const ProductCard = () => {
             />
           </TouchableOpacity>
           <View style={styles.addButtonWrapper}>
-            <Button isFilled={true} title="ADD TO CART" onPress={() => {}} />
+            <Button
+              isFilled={true}
+              title="ADD TO CART"
+              onPress={() => setIsVisible(false)}
+            />
           </View>
         </>
       </BottomSheetModal>

@@ -223,7 +223,9 @@ const RatingAndReview = () => {
               buttonText={styles.applyButtonText}
               isFilled={true}
               title="SEND REVIEW"
-              onPress={() => {}}
+              onPress={() => {
+                setIsVisible(false);
+              }}
             />
           </View>
         </>

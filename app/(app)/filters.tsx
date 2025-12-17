@@ -199,14 +199,18 @@ const Filters = () => {
           buttonText={styles.discardButtonText}
           isFilled={false}
           title="Discard"
-          onPress={() => {}}
+          onPress={() => {
+            router.back();
+          }}
         />
         <Button
           buttonContainer={styles.applyButtonContainer}
           buttonText={styles.applyButtonText}
           isFilled={true}
           title="Apply"
-          onPress={() => {}}
+          onPress={() => {
+            router.back();
+          }}
         />
       </View>
     </SafeAreaView>

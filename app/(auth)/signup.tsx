@@ -4,56 +4,32 @@ import Header from "@/components/Header";
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
-import { useState } from "react";
+import { Formik } from "formik";
 import {
   Alert,
-  Image,
+  LogBox,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import * as Yup from "yup";
+
+LogBox.ignoreAllLogs(); // 🔥 Disable all warnings
 
 export default function SignupScreen() {
   const db = useSQLiteContext();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const signupHandler = async (
-    name: string,
-    email: string,
-    password: string
-  ) => {
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedPassword = password.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedPassword) {
-      Alert.alert("Validation Error", "All fields are required.");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(trimmedEmail)) {
-      Alert.alert("Validation Error", "Please enter a valid email address.");
-      return;
-    }
-
-    try {
-      await db.runAsync(
-        "INSERT INTO users (uesrName, email, password) VALUES (?, ?, ?)",
-        [trimmedName, trimmedEmail, trimmedPassword]
-      );
-      Alert.alert("Success", "Account created successfully!");
-      router.push("/(auth)/login");
-    } catch (error) {
-      console.error("Signup error:", error);
-      Alert.alert("Error", "Failed to create account.");
-    }
-  };
+  const signupSchema = Yup.object().shape({
+    name: Yup.string().required("Name is required"),
+    email: Yup.string()
+      .email("Enter valid email")
+      .required("Email is required"),
+    password: Yup.string()
+      .min(6, "Password must be at least 6 characters")
+      .required("Password is required"),
+  });
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -62,69 +38,74 @@ export default function SignupScreen() {
         <View style={styles.titleView}>
           <Text style={styles.titleText}>Sign up</Text>
         </View>
-        <View style={styles.inputWrapper}>
-          <View style={styles.floatingInputLabelView}>
-            <FloatingInputLabel
-              label={"Name"}
-              value={name}
-              onChangeText={setName}
-            />
-          </View>
-          <View style={styles.floatingInputLabelView}>
-            <FloatingInputLabel
-              label={"Email"}
-              value={email}
-              onChangeText={setEmail}
-            />
-          </View>
-          <View style={styles.floatingInputLabelView}>
-            <FloatingInputLabel
-              label={"Password"}
-              value={password}
-              onChangeText={setPassword}
-            />
-          </View>
-          <TouchableOpacity
-            onPress={() => router.push("/(auth)/login")}
-            style={styles.alreadyAccountView}
-          >
-            <Text style={styles.alreadyAccountText}>
-              Already have an account?
-            </Text>
-            {/* <Image
-              resizeMode="contain"
-              style={styles.icon}
-              source={require("../../assets/images/roundArrowRight.png")}
-            /> */}
-          </TouchableOpacity>
-          <Button
-            title="SIGN UP"
-            onPress={() => signupHandler(name, email, password)}
-          />
-        </View>
-        <View style={styles.socialWrapper}>
-          <View style={styles.socialView}>
-            <Text style={styles.socialText}>
-              Or sign up with social account
-            </Text>
-          </View>
-          <View style={styles.socialIconView}>
-            <TouchableOpacity activeOpacity={0.6}>
-              <Image
-                resizeMode="contain"
-                style={styles.icon}
-                source={require("../../assets/images/Google.png")}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6}>
-              <Image
-                resizeMode="contain"
-                style={styles.icon}
-                source={require("../../assets/images/Facebook.png")}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
+        <Formik
+          initialValues={{ name: "", email: "", password: "" }}
+          validationSchema={signupSchema}
+          onSubmit={async (values) => {
+            try {
+              await db.runAsync(
+                "INSERT INTO users (uesrName, email, password) VALUES (?, ?, ?)",
+                [values.name, values.email, values.password]
+              );
+              Alert.alert("Success", "Account created successfully!");
+              router.push("/(auth)/login");
+            } catch (error) {
+              console.error("Signup error:", error);
+              Alert.alert("Error", "Failed to create account.");
+            }
+          }}
+        >
+          {({ handleChange, handleSubmit, values, errors, touched }) => (
+            <View style={styles.inputWrapper}>
+              {/* NAME */}
+              <View style={styles.floatingInputLabelView}>
+                <FloatingInputLabel
+                  label="Name"
+                  value={values.name}
+                  onChangeText={handleChange("name")}
+                />
+                {touched.name && errors.name && (
+                  <Text style={{ color: "red" }}>{errors.name}</Text>
+                )}
+              </View>
+
+              {/* EMAIL */}
+              <View style={styles.floatingInputLabelView}>
+                <FloatingInputLabel
+                  label="Email"
+                  value={values.email}
+                  onChangeText={handleChange("email")}
+                />
+                {touched.email && errors.email && (
+                  <Text style={{ color: "red" }}>{errors.email}</Text>
+                )}
+              </View>
+
+              {/* PASSWORD */}
+              <View style={styles.floatingInputLabelView}>
+                <FloatingInputLabel
+                  label="Password"
+                  value={values.password}
+                  onChangeText={handleChange("password")}
+                />
+                {touched.password && errors.password && (
+                  <Text style={{ color: "red" }}>{errors.password}</Text>
+                )}
+              </View>
+
+              <TouchableOpacity
+                onPress={() => router.push("/(auth)/login")}
+                style={styles.alreadyAccountView}
+              >
+                <Text style={styles.alreadyAccountText}>
+                  Already have an account?
+                </Text>
+              </TouchableOpacity>
+
+              <Button title="SIGN UP" onPress={handleSubmit} />
+            </View>
+          )}
+        </Formik>
       </View>
     </SafeAreaView>
   );

@@ -1,6 +1,7 @@
 import ShoppingCard from "@/components/ShoppingCard";
 import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import React from "react";
 import {
   ImageBackground,
@@ -20,6 +21,11 @@ const Home = () => {
       contentContainerStyle={styles.scrollContent}
     >
       <View style={styles.imageContainer}>
+        <StatusBar
+          animated
+          style="auto"
+          backgroundColor={Colors.light.background}
+        />
         <ImageBackground
           source={require("../../assets/images/smallBanner.png")}
           style={styles.background}

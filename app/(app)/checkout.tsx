@@ -4,6 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { router } from "expo-router";
 import React from "react";
 import {
+  Alert,
   Image,
   ScrollView,
   StyleSheet,
@@ -54,6 +55,7 @@ const Checkout = () => {
               style={styles.cardIcon}
               source={require("../../assets/images/card.png")}
             /> */}
+            <View style={styles.cardIcon}></View>
             <Text style={styles.nameText}>**** **** **** 3947</Text>
           </View>
           <View>
@@ -103,7 +105,19 @@ const Checkout = () => {
         <View style={styles.buttonWrapper}>
           <Button
             title="SUBMIT ORDER"
-            onPress={() => router.push("/(app)/paymentCard")}
+            onPress={() => {
+              Alert.alert(
+                "Order Placed",
+                "Your order has been submitted successfully!",
+                [
+                  {
+                    text: "OK",
+                    onPress: () => router.replace("/(tabs)/home"), // Go to home screen
+                  },
+                ],
+                { cancelable: false }
+              );
+            }}
           />
         </View>
       </ScrollView>
@@ -164,8 +178,11 @@ const styles = StyleSheet.create({
     color: Colors.light.black,
   },
   cardIcon: {
-    height: 100,
-    width: 100,
+    height: 50,
+    width: 50,
+    margin: 16,
+    borderRadius: 10,
+    backgroundColor: "whitesmoke",
   },
   addressText: {
     fontSize: 14,
